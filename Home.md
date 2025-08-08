@@ -70,3 +70,16 @@ Example: Treat Invisible as Concealed instead of Hidden:
 - `baseDC`: The base DC of this check
 - `slot`: Can be omitted. Defaults to the same as `source`. Every flat check has a slot, and only the highest DC in every slot will be displayed. You can set this to whatever you want, but if you want to avoid duplicate, the built-in slots are "grabbed", "deafened", "stupefied" and "target".
   - `target` is special. The flat check of this slot is displayed on the canvas when targeting a token.
+
+Example: Synesthesia's DC 5 flat check on concentrate actions
+```json
+{
+  "key": "fc-AddCheck",
+  "baseDC": 5,
+  "source": "concentrate",
+  "predicate": [
+    "item:trait:concentrate"
+  ],
+  "label": "Synesthesia"
+}
+```
