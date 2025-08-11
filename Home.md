@@ -8,11 +8,13 @@ This wiki is just a place for info about the flat check rule elements.
 
 If you have no idea what rule elements are, please check out the system's introduction: <https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#introduction>
 
-## Limitations
+## Important stuff
+
+### Limitations
 
 These REs do not work with [ephemeral effects](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#ephemeral-effect). Instead, you can set `affects` to `origin` on the individual rule elements to have them trigger when that actor is targeted.
 
-## Priorities
+### Priorities
 
 Rule elements with higher priorities override those that run earlier.
 The default order is copied from the system's ActiveEffectLike
@@ -23,7 +25,7 @@ The default order is copied from the system's ActiveEffectLike
 
 Quick example: If you have a RE that adds 1 to a flat DC, and another one that sets the DC (with downgrade, upgrade or override), the +1 will not work. If you are sure you it to stack, you can increase the priority to have the addition happen after the other RE.
 
-## Shared properties.
+### Shared properties
 All the custom REs have the following options:
 - `affects`: Set to `origin` to have this rule element apply when the actor is the target of an action/roll
 - `label`: If not set, this uses the item's (effect, feat, etc) name. You should set this to something short on items with long name to not break the UI.
@@ -32,9 +34,9 @@ All the custom REs have the following options:
 
 ## Modify Flat DC
 - `key`: `fc-ModifyFlatDC`
-- `type`: `concealed` or `hidden` (TODO: Add the rest)
-- `mode`: "add", "downgrade", "upgrade", or "override"
-- `value`: If mode is add, the value is added to the DC. Multiple adds will stack. Use negative numbers to decrease the DC. For any other mode, the DC is set to the value. "downgrade" only applies when the DC was higher than the value, "upgrade" only applies when the DC was lower. "override" always set the DC to the value no matter what.
+- `type`: The flat check this RE applies to. Can be any string, like `concealed`, `hidden` or `grabbed`
+- `mode`: `add`, `downgrade`, `upgrade`, or `override`
+- `value`: If mode is add, the value is added to the DC. Multiple adds will stack. Use negative numbers to decrease the DC. For any other mode, the DC is set to the value. `downgrade` only applies when the DC was higher than the value, `upgrade` only applies when the DC was lower. `override` always set the DC to the value no matter what.
 
 Example: Reduce the Hidden flat check DC by 2
 ```json
@@ -48,38 +50,55 @@ Example: Reduce the Hidden flat check DC by 2
 
 ## Treat Condition As
 - `key`: `fc-TreatAs`
-- `condition`: "observed", "concealed" or "hidden"
-- `treatAs`: "observed", "concealed" or "hidden"
-- `mode`: "downgrade", "upgrade", or "override"
+- `condition`: `observed`, `concealed` or `hidden`
+- `treatAs`: `observed`, `concealed` or `hidden`
+- `mode`: `downgrade`, `upgrade`, or `override`
 Predicates are extra important here.
 
-Example: Treat Invisible as Concealed instead of Hidden:
+Example: Revealing Light - Treat Invisble as Concealed instead of Hidden. This RE would go on an effect put on the affected creature
 ```json
 {
   "key": "fc-TreatAs",
+	"affects": "origin",
   "condition": "hidden",
   "mode": "downgrade",
-  "treatAs": "concealed"
-  "predicate": ["fc:origin:invisible"]
+  "treatAs": "concealed",
+  "predicate": [
+    "fc:origin:invisible"
+  ],
+  "slug": "revealing-light"
+}
+```
+
+Example: Remove the Concealed flat check.  
+Any check downgraded to observed will no longer show. If you still want to see it, use ModifyDC and set the DC to 0 instead.
+```json
+{
+  "key": "fc-TreatAs",
+  "condition": "concealed",
+  "mode": "downgrade",
+  "treatAs": "observed",
+  "slug": "blind-fight"
 }
 ```
 
 ## Add Custom Flat Check
 - `key`: `fc-AddCheck`
-- `source`: The condition/trait that causes the check. You can set this to whatever you want, but any Modify DC rules will only apply if this value matches the modify rules `type`
+- `type`: The condition/trait that causes the check. You can set this to whatever you want, but any Modify DC rules will only apply if this value matches the modify REs `type`
 - `baseDC`: The base DC of this check
-- `slot`: Can be omitted. Defaults to the same as `source`. Every flat check has a slot, and only the highest DC in every slot will be displayed. You can set this to whatever you want, but if you want to avoid duplicate, the built-in slots are "grabbed", "deafened", "stupefied" and "target".
+- `slot`: Can be omitted. Defaults to the same as `type`. Every flat check has a slot, and only the highest DC in every slot will be displayed. You can set this to whatever you want, but if you want to avoid duplicate, the built-in slots are `grabbed`, `deafened`, `stupefied` and `target`.
   - `target` is special. The flat check of this slot is displayed on the canvas when targeting a token.
 
 Example: Synesthesia's DC 5 flat check on concentrate actions
 ```json
 {
   "key": "fc-AddCheck",
+  "type": "concentrate",
   "baseDC": 5,
-  "source": "concentrate",
   "predicate": [
     "item:trait:concentrate"
   ],
-  "label": "Synesthesia"
+  "label": "Synesthesia",
+  "slug": "synesthesia"
 }
 ```
