@@ -37,6 +37,7 @@ TreatAs and ModifyDC have three custom roll options available in predicates:
 - `fc:type:<type>`
 - `fc:base-dc:<dc>`
 - `fc:origin:<origin>`
+
 Origin is the most useful: It will contain where the flat check is coming from, such as `darkness`, `dim-light`, or `invisble`.
 
 The custom roll options will not show in the system's roll inspector. Instead, you can check your browser console to see all options for each RE.  
@@ -71,7 +72,7 @@ Example: Revealing Light - Treat Invisble as Concealed instead of Hidden. This R
 ```json
 {
   "key": "fc-TreatAs",
-	"affects": "origin",
+  "affects": "origin",
   "condition": "hidden",
   "mode": "downgrade",
   "treatAs": "concealed",
