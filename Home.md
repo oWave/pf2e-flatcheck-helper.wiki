@@ -52,6 +52,7 @@ Example: Reduce the Hidden flat check DC by 2
 - `key`: `fc-TreatAs`
 - `condition`: `observed`, `concealed` or `hidden`
 - `treatAs`: `observed`, `concealed` or `hidden`
+- `slug`: Required on this RE
 - `mode`: `downgrade`, `upgrade`, or `override`
 Predicates are extra important here.
 
@@ -85,6 +86,7 @@ Any check downgraded to observed will no longer show. If you still want to see i
 ## Add Custom Flat Check
 - `key`: `fc-AddCheck`
 - `type`: The condition/trait that causes the check. You can set this to whatever you want, but any Modify DC rules will only apply if this value matches the modify REs `type`
+- `slug`: Required on this RE to identify the origin of this check
 - `baseDC`: The base DC of this check
 - `slot`: Can be omitted. Defaults to the same as `type`. Every flat check has a slot, and only the highest DC in every slot will be displayed. You can set this to whatever you want, but if you want to avoid duplicate, the built-in slots are `grabbed`, `deafened`, `stupefied` and `target`.
   - `target` is special. The flat check of this slot is displayed on the canvas when targeting a token.
