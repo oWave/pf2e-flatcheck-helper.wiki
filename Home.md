@@ -54,7 +54,6 @@ Example: Reduce the Hidden flat check DC by 2
 - `treatAs`: `observed`, `concealed` or `hidden`
 - `slug`: Required on this RE
 - `mode`: `downgrade`, `upgrade`, or `override`
-Predicates are extra important here.
 
 Example: Revealing Light - Treat Invisble as Concealed instead of Hidden. This RE would go on an effect put on the affected creature
 ```json
