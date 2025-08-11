@@ -29,8 +29,20 @@ Quick example: If you have a RE that adds 1 to a flat DC, and another one that s
 All the custom REs have the following options:
 - `affects`: Set to `origin` to have this rule element apply when the actor is the target of an action/roll
 - `label`: If not set, this uses the item's (effect, feat, etc) name. You should set this to something short on items with long name to not break the UI.
-- `predicate`: Works just like other [predicates](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#predicates), but please check the Predicates (TODO) section to see how roll options work for these custom REs.
+- `predicate`: Works just like other [predicates](https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#predicates), but please check the Predicates section below.
 - `ignored`, `requiresEquipped` and `requiredInvestment` work just like any other RE
+
+### Predicates and RollOptions
+TreatAs and ModifyDC have three custom roll options available in predicates:
+- `fc:type:<type>`
+- `fc:base-dc:<dc>`
+- `fc:origin:<origin>`
+Origin is the most useful: It will contain where the flat check is coming from, such as `darkness`, `dim-light`, or `invisble`.
+
+The custom roll options will not show in the system's roll inspector. Instead, you can check your browser console to see all options for each RE.  
+(Logging will be behind a setting later)
+
+Keep in mind that flat checks may also be shown for messages that do not contain a roll (like posting an action or spell to chat).
 
 ## Modify Flat DC
 - `key`: `fc-ModifyFlatDC`
