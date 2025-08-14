@@ -40,7 +40,10 @@ TreatAs and ModifyDC have three custom roll options available in predicates:
 
 Origin is the most useful: It will contain where the flat check is coming from, such as `darkness`, `dim-light`, or `invisble`.
 
-The custom roll options will not show in the system's roll inspector. Instead, you can can run `game.modules.get("pf2e-flatcheck-helper").debug.re = true` to enable extra logging in your browser console.
+The custom roll options will not show in the system's roll inspector. Instead, you can enable extra logging in your browser console:
+```js
+game.modules.get("pf2e-flatcheck-helper").debug.re = true
+```
 
 Keep in mind that flat checks may also be shown for messages that do not contain a roll (like posting an action or spell to chat).
 
