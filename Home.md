@@ -4,8 +4,6 @@ This wiki is just a place for info about the flat check rule elements.
 
 # Rule Elements
 
-> **Still in development!** No guarantees that the rule elements you write now will work later. If you notice a bug or just something unclear, now is the best time to report/complain about that.
-
 If you have no idea what rule elements are, please check out the system's introduction: <https://github.com/foundryvtt/pf2e/wiki/Quickstart-guide-for-rule-elements#introduction>
 
 ## Important stuff
@@ -34,11 +32,15 @@ All the custom REs have the following options:
 
 ### Predicates and RollOptions
 TreatAs and ModifyDC have three custom roll options available in predicates:
-- `fc:type:<type>`
-- `fc:base-dc:<dc>`
-- `fc:origin:<origin>`
+| RollOption | Description |
+| --- | --- |
+| `fc:type:<type>` | Type of flat check, like `hidden`, `concealed`, `grabbed`, `deafened` or `stupefied` |
+| `fc:base-dc:<dc>`| Base DC of the check, before REs modify it |
+| `fc:origin:<origin>`| What's causing the check, like `hidden`, `concealed`, `darkness`, `dim-light`, `invisble` or `magical-darkness` |
+| `self:fc-light:<light>` & `target:fc-light:<light>`| Light level of the rollers and origins token. `bright`, `dim` or `dark` |
 
-Origin is the most useful: It will contain where the flat check is coming from, such as `darkness`, `dim-light`, or `invisble`.
+> [!NOTE]
+> The rolloptions are only avaible in TreatAs and ModifyDC, not in any other rule elements.
 
 The custom roll options will not show in the system's roll inspector. Instead, you can enable extra logging in your browser console:
 ```js
