@@ -67,7 +67,7 @@ Example: Reduce the Hidden flat check DC by 2
 
 ## Treat Condition As
 - `key`: `fc-TreatAs`
-- `condition`: `observed`, `concealed` or `hidden`
+- `condition`: `observed`, `concealed`, `hidden`, or `all`
 - `treatAs`: `observed`, `concealed` or `hidden`
 - `slug`: Required on this RE
 - `mode`: `downgrade`, `upgrade`, or `override`
